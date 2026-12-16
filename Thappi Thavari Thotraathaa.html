@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thappi Thavari Thotraathaa</title>
+<meta name="claude:search" content="A joke 'hacker scan' screen with glitchy matrix-style text and the heading Thappi Thavari Thotraathaa, followed by an honest privacy demo page reachable via a link. The demo shows a visitor only what their own browser reveals (screen size, browser, language, timezone) and explains nothing is sent anywhere. Also known as: hacker prank page, fake scan screen, browser info demo.">
+<style>
+  :root{
+    --bg:#0b0f0c;
+    --bg2:#05140a;
+    --fg:#d6ffe0;
+    --muted:#6fae82;
+    --accent:#39ff6a;
+    --accent-dim:#1c7a3c;
+    --card:#0f1711;
+    --border:#1d3324;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#eef7f0;
+      --bg2:#dcecdf;
+      --fg:#0c2615;
+      --muted:#3f6a4e;
+      --accent:#0f8a39;
+      --accent-dim:#aee3bd;
+      --card:#ffffff;
+      --border:#c3dccb;
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#eef7f0; --bg2:#dcecdf; --fg:#0c2615; --muted:#3f6a4e;
+    --accent:#0f8a39; --accent-dim:#aee3bd; --card:#ffffff; --border:#c3dccb;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at top, var(--bg2), var(--bg) 70%);
+    color:var(--fg);
+    font-family: 'Courier New', ui-monospace, monospace;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+    overflow-x:hidden;
+  }
+  .screen{
+    min-height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:2rem 1rem;
+  }
+  #view-privacy{display:none;}
+  :target{display:none;}
+
+  .rain{
+    position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.35;
+    font-size:14px; line-height:1.1; color:var(--accent-dim);
+    white-space:pre; overflow:hidden;
+  }
+  .panel{
+    position:relative; z-index:1;
+    max-width:560px; width:100%;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:2rem 1.5rem;
+    text-align:center;
+    box-shadow:0 0 40px rgba(57,255,106,.08);
+  }
+  h1{
+    font-size:clamp(1.4rem, 5vw, 2.1rem);
+    letter-spacing:.03em;
+    color:var(--accent);
+    margin:1rem 0 .5rem;
+    text-shadow:0 0 12px rgba(57,255,106,.5);
+  }
+  .sub{color:var(--muted); font-size:.95rem; margin:0 0 1.5rem;}
+  .term{
+    text-align:left;
+    background:rgba(0,0,0,.25);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:1rem;
+    font-size:.85rem;
+    min-height:7.5rem;
+    color:var(--accent);
+    margin-bottom:1.5rem;
+    white-space:pre-wrap;
+  }
+  .cursor{display:inline-block; width:.6em; background:var(--accent); animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .bar{
+    height:8px; border-radius:4px; background:var(--border);
+    overflow:hidden; margin-bottom:1.5rem;
+  }
+  .bar-fill{
+    height:100%; width:0%; background:var(--accent);
+    box-shadow:0 0 10px var(--accent);
+    transition:width 3s linear;
+  }
+  .note{
+    font-size:.8rem; color:var(--muted); margin-top:1.5rem; line-height:1.5;
+  }
+  a.link, button.link{
+    color:var(--accent); text-decoration:underline; cursor:pointer;
+    background:none; border:none; font:inherit; padding:0;
+  }
+  .back{display:inline-block; margin-bottom:1.25rem; color:var(--muted); text-decoration:none; font-size:.85rem;}
+  .back:hover{color:var(--accent);}
+  dl{text-align:left; font-size:.9rem; margin:0 0 1.5rem;}
+  dt{color:var(--muted); margin-top:.6rem;}
+  dd{margin:0; color:var(--fg); word-break:break-word;}
+  .honest{
+    background:rgba(57,255,106,.06); border:1px solid var(--border);
+    border-radius:8px; padding:1rem; font-size:.85rem; color:var(--muted);
+    text-align:left; line-height:1.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="rain" id="rain" aria-hidden="true"></div>
+
+<section id="view-home" class="screen">
+  <div class="panel">
+    <div class="sub">system intrusion simulator // for laughs only</div>
+    <div class="term" id="termText"><span class="cursor">&nbsp;</span></div>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    <h1>Thappi Thavari Thotraathaa</h1>
+    <p class="sub">(relax — nothing here is real. no data was taken, sent, or stored.)</p>
+    <p class="note">
+      Curious what a real website <em>can</em> see about your device, without any trickery?
+      <br>
+      <a class="link" href="#privacy">Open the honest version →</a>
+    </p>
+  </div>
+</section>
+
+<section id="view-privacy" class="screen">
+  <div class="panel" style="text-align:left;">
+    <a href="#home" class="back">← back</a>
+    <h1 style="text-align:center;">What your browser actually shares</h1>
+    <p class="sub" style="text-align:center;">Shown only to you. Nothing on this page sends data anywhere.</p>
+    <dl id="infoList"></dl>
+    <div class="honest">
+      This is the full list. A website gets this much automatically, just by you opening it —
+      no name, phone number, or permission needed. It cannot see your contacts, messages,
+      photos, or exact location unless you separately grant that through a permission
+      prompt from your browser, which you can always deny.
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  // matrix-ish rain, decorative only
+  var rain = document.getElementById('rain');
+  var cols = Math.floor(window.innerWidth / 14);
+  var chars = "01アイウエオカキクケコ";
+  function makeLine(){
+    var s = "";
+    for(var i=0;i<cols;i++){ s += Math.random()>0.5 ? chars[Math.floor(Math.random()*chars.length)] : " "; }
+    return s;
+  }
+  var lines = [];
+  for(var r=0;r<40;r++){ lines.push(makeLine()); }
+  rain.textContent = lines.join("\n");
+  setInterval(function(){
+    lines.shift();
+    lines.push(makeLine());
+    rain.textContent = lines.join("\n");
+  }, 400);
+
+  // fake terminal typing
+  var fakeLines = [
+    "initializing prank_mode.sh ...",
+    "locating target: NOT FOUND (good)",
+    "bypassing firewall: just kidding",
+    "decrypting files: 0 files exist",
+    "access level: NONE GRANTED",
+    "status: this is a joke, enjoy :)"
+  ];
+  var term = document.getElementById('termText');
+  var bar = document.getElementById('barFill');
+  var li = 0, ci = 0, out = "";
+  function typeNext(){
+    if(li >= fakeLines.length) return;
+    var line = fakeLines[li];
+    if(ci <= line.length){
+      out = fakeLines.slice(0,li).join("\n") + (li>0?"\n":"") + line.slice(0,ci);
+      term.innerHTML = out.replace(/</g,"&lt;") + '<span class="cursor">&nbsp;</span>';
+      ci++;
+      setTimeout(typeNext, 18 + Math.random()*35);
+    } else {
+      li++; ci = 0;
+      setTimeout(typeNext, 220);
+    }
+  }
+  typeNext();
+  requestAnimationFrame(function(){ bar.style.width = "100%"; });
+
+  // honest privacy demo data, displayed locally only
+  function fill(){
+    var items = [
+      ["Browser", navigator.userAgent],
+      ["Language", navigator.language],
+      ["Screen size", screen.width + " × " + screen.height + " px"],
+      ["Window size", window.innerWidth + " × " + window.innerHeight + " px"],
+      ["Timezone", Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown"],
+      ["Platform hint", navigator.platform || "not reported"],
+      ["Cookies enabled", navigator.cookieEnabled ? "Yes" : "No"],
+      ["Device pixel ratio", String(window.devicePixelRatio)]
+    ];
+    var dl = document.getElementById('infoList');
+    dl.innerHTML = "";
+    items.forEach(function(pair){
+      var dt = document.createElement('dt'); dt.textContent = pair[0];
+      var dd = document.createElement('dd'); dd.textContent = pair[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+  }
+  fill();
+
+  function route(){
+    var hash = location.hash.replace('#','') || 'home';
+    document.getElementById('view-home').style.display = (hash==='privacy') ? 'none' : 'flex';
+    document.getElementById('view-privacy').style.display = (hash==='privacy') ? 'flex' : 'none';
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
